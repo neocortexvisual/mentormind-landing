@@ -1,0 +1,77 @@
+<!-- Seção 07: planos para sua rotina, seguindo a referência visual enviada. -->
+<section id="secao-07" class="section-07" aria-labelledby="section-07-title">
+  <!-- Abertura central da seção. -->
+  <header class="section-07__header">
+    <p class="section-07__eyebrow">Planos para sua rotina</p>
+    <h2 id="section-07-title">Sua próxima aula começa aqui.</h2>
+    <p>Todos os recursos. Você escolhe quantas aulas quer criar.</p>
+  </header>
+  <!-- Grade de ofertas: o plano central recebe destaque visual. -->
+  <div class="section-07__plans">
+    <article class="section-07__plan"><h3>Inicial</h3><p class="section-07__plan-description">Para começar com calma.</p><strong class="section-07__price">R$ 29,90</strong><span class="section-07__payment">pagamento único</span><strong class="section-07__credits">20 planos de aula</strong><span class="section-07__unit">R$ 1,50 por plano</span><a href="#criar-plano" class="section-07__button">Comprar 20 aulas <span aria-hidden="true">→</span></a><ul><li>Personalize para sua turma</li><li>Edite o conteúdo livremente</li><li>Salve seus planos</li><li>Exporte em PDF e DOCX</li></ul></article>
+    <article class="section-07__plan section-07__plan--featured"><p class="section-07__badge">Mais aulas para sua rotina</p><h3>Rotina</h3><p class="section-07__plan-description">Para planejar com frequência.</p><strong class="section-07__price">R$ 69,90</strong><span class="section-07__payment">pagamento único</span><strong class="section-07__credits">50 planos de aula</strong><span class="section-07__unit">R$ 1,40 por plano</span><a href="#criar-plano" class="section-07__button">Comprar 50 aulas <span aria-hidden="true">→</span></a><ul><li>Personalize para sua turma</li><li>Edite o conteúdo livremente</li><li>Salve seus planos</li><li>Exporte em PDF e DOCX</li></ul></article>
+    <article class="section-07__plan"><h3>Completo</h3><p class="section-07__plan-description">Para quem prepara mais aulas.</p><strong class="section-07__price">R$ 134,90</strong><span class="section-07__payment">pagamento único</span><strong class="section-07__credits">100 planos de aula</strong><span class="section-07__unit">R$ 1,35 por plano</span><a href="#criar-plano" class="section-07__button">Comprar 100 aulas <span aria-hidden="true">→</span></a><ul><li>Personalize para sua turma</li><li>Edite o conteúdo livremente</li><li>Salve seus planos</li><li>Exporte em PDF e DOCX</li></ul></article>
+  </div>
+  <!-- Observações de preço permanecem abaixo dos cartões. -->
+  <footer class="section-07__notes"><p>1 crédito = 1 plano de aula gerado. Edição manual não consome créditos.</p><p>Gerar uma nova versão com IA utiliza outro crédito.</p><strong>Pagamento via Pix ou cartão.</strong><p>Proposta de lançamento · valores e condições em definição</p></footer>
+</section>
+
+<style>
+  /* Fundo amplo usando o token verde claro já presente no design. */
+  .section-07 { box-sizing: border-box; min-height: 100vh; min-height: 100svh; padding: clamp(22px, 2.8vw, 40px) clamp(20px, 4vw, 64px) 18px; background: #e3ee88; color: #0b0b0b; font-family: Arial, Helvetica, sans-serif; }
+  .section-07__header { max-width: 1000px; margin: 0 auto clamp(22px, 2.5vw, 34px); text-align: center; }
+  .section-07__eyebrow { margin: 0 0 10px; font-family: 'Courier New', Courier, monospace; font-size: clamp(14px, 1.25vw, 18px); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .section-07__header h2 { margin: 0 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(34px, 3.8vw, 56px); line-height: 1; }
+  .section-07__header > p:last-child { margin: 0; font-size: clamp(18px, 1.8vw, 27px); }
+  /* Três cartões lado a lado no desktop, empilhados no celular. */
+  .section-07__plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); width: min(100%, 1440px); margin: 0 auto; }
+  .section-07__plan { display: flex; flex-direction: column; min-height: 420px; box-sizing: border-box; padding: clamp(22px, 2.2vw, 32px) clamp(20px, 2.4vw, 34px) 22px; border: 1px solid rgb(0 0 0 / 4%); border-radius: 24px; background: #fff; }
+  .section-07__plan--featured { border: 2px solid #6913bf; background: #ead8f8; }
+  .section-07__plan h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 3vw, 46px); line-height: 1; }
+  .section-07__plan-description { min-height: 24px; margin: 8px 0 22px; font-size: clamp(15px, 1.2vw, 18px); }
+  .section-07__badge { align-self: flex-start; margin: 0 0 12px; padding: 5px 14px; border-radius: 20px; background: #6913bf; color: #fff; font-size: clamp(12px, 1vw, 15px); font-weight: 700; }
+  .section-07__plan--featured .section-07__plan-description { margin-bottom: 24px; }
+  .section-07__price { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(34px, 3.1vw, 52px); line-height: 1; }
+  .section-07__payment, .section-07__unit { display: block; margin-top: 8px; font-size: clamp(14px, 1.2vw, 17px); }
+  .section-07__credits { margin-top: 12px; font-size: clamp(18px, 1.5vw, 23px); }
+  .section-07__button { display: block; margin-top: auto; padding: 12px 16px; border-radius: 24px; background: #7d00d5; color: #fff; font-size: clamp(16px, 1.35vw, 21px); font-weight: 700; text-align: center; text-decoration: none; }
+  .section-07__button span { margin-left: 4px; }
+  .section-07__plan ul { display: grid; gap: 7px; margin: 18px 0 0; padding: 14px 0 0 28px; border-top: 2px solid rgb(0 0 0 / 12%); list-style: none; font-size: clamp(13px, 1.1vw, 16px); }
+  .section-07__plan li { position: relative; }
+  .section-07__plan li::before { position: absolute; left: -26px; color: #19864b; content: '✓'; font-size: 20px; font-weight: 700; }
+  .section-07__notes { margin: 10px auto 0; text-align: center; font-size: clamp(11px, .85vw, 13px); line-height: 1.25; }
+  .section-07__notes p { margin: 2px 0; }
+  .section-07__notes strong { display: block; margin: 4px 0; }
+  @media (max-width: 760px) { .section-07__plans { grid-template-columns: 1fr; width: min(100%, 430px); } .section-07__plan { min-height: 0; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const section = document.querySelector<HTMLElement>('#secao-07');
+  if (section) {
+    // Distância extra de leitura, ajustável em frações da altura da tela.
+    const HOLD_SCREENS = { desktop: 0.35, mobile: 0.15 };
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      ScrollTrigger.create({
+        trigger: section,
+        pin: true,
+        // Os cartões empilhados continuam inteiramente acessíveis no celular.
+        start: () => section.offsetHeight > window.innerHeight + 2 ? 'bottom bottom' : 'top top',
+        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 800 ? HOLD_SCREENS.mobile : HOLD_SCREENS.desktop))}`,
+        pinSpacing: true,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        refreshPriority: -1.25,
+      });
+    });
+    const controller = new AbortController();
+    const cleanup = () => { media.revert(); controller.abort(); };
+    document.addEventListener('astro:before-swap', cleanup, { once: true, signal: controller.signal });
+    section.addEventListener('astro:unmount', cleanup, { once: true, signal: controller.signal });
+    if (import.meta.hot) import.meta.hot.dispose(cleanup);
+  }
+</script>

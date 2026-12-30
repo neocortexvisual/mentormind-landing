@@ -1,0 +1,195 @@
+---
+const questions = [
+  { question: 'Como funcionam os créditos?', answer: 'Cada crédito corresponde à geração de um plano de aula.' },
+  { question: 'Posso editar minha aula?', answer: 'A edição manual é livre. Gerar uma nova versão com IA utiliza outro crédito.' },
+  { question: 'Preciso pagar assinatura?', answer: 'Os pacotes são avulsos, com pagamento único.' },
+  { question: 'Como posso pagar?', answer: 'Você pode escolher Pix ou cartão.' },
+  { question: 'Posso salvar meu plano?', answer: 'Sim. Salve seu planejamento e exporte em PDF ou DOCX.' },
+  { question: 'Os recursos mudam entre os pacotes?', answer: 'Todos incluem os mesmos recursos. Você escolhe a quantidade de gerações.' },
+];
+---
+
+<!-- Seção 09: FAQ compacto; apenas um painel aberto por vez. -->
+<section id="secao-09" class="section-09" aria-labelledby="section-09-title">
+  <h2 id="section-09-title" class="section-09__title">FAQ</h2>
+  {questions.map(({ question, answer }, index) => (
+    <div class="section-09__item">
+      <div class="section-09__color" aria-hidden="true"></div>
+      <button type="button" class="section-09__question" id={`faq-question-${index}`} aria-expanded="false" aria-controls={`faq-answer-${index}`}>
+        <span class="section-09__number">{String(index + 1).padStart(2, '0')}</span>
+        <span>{question}</span>
+        <span class="section-09__toggle" aria-hidden="true"></span>
+      </button>
+      <div class="section-09__panel" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} hidden inert>
+        <p class="section-09__answer">{answer}</p>
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .section-09 {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    min-height: var(--faq-min-height, 100vh);
+    min-height: var(--faq-min-height, 100svh);
+    background: #101010;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* O cabeçalho absorve o espaço restante sem esticar as perguntas. */
+  .section-09__title {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: var(--faq-title-padding, clamp(40px, 6vw, 96px)) clamp(20px, 6vw, 96px);
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  /* A camada colorida fica recortada no próprio item. */
+  .section-09__item { --item-color: #101010; position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid #ffffff20; }
+  .section-09__item:nth-of-type(1) { --item-color: #C4E7A5; }
+  .section-09__item:nth-of-type(2) { --item-color: #1764F5; }
+  .section-09__item:nth-of-type(3) { --item-color: #7011BE; }
+  .section-09__item:nth-of-type(4) { --item-color: #FF863B; }
+  .section-09__item:nth-of-type(5) { --item-color: #FFFFFF; }
+  .section-09__item:nth-of-type(6) { --item-color: #101010; }
+  .section-09__color { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--item-color); clip-path: circle(0px at var(--origin-x, 50%) var(--origin-y, 32px)); }
+  .section-09__color .section-09__question { pointer-events: none; }
+  .section-09__item:has(> .section-09__question:focus-visible) { outline: 2px solid #fff; outline-offset: -3px; }
+  .section-09__item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--item-color); transform: scaleX(0); transform-origin: left; transition: transform 300ms ease; pointer-events: none; }
+  .section-09__item:focus-within::before { transform: scaleX(1); }
+  .section-09__item:last-child::before { background: #fff; }
+  .section-09__item:last-child[data-open]::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: #ffffff70; z-index: 2; }
+  .section-09__question { box-sizing: border-box; width: 100%; min-height: 63px; padding: 18px clamp(20px, 6vw, 96px); display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; align-items: center; gap: clamp(14px, 2vw, 32px); border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left; font-family: inherit; font-weight: 500; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; }
+  .section-09__question > span:nth-child(2) { transition: transform 300ms ease; }
+  .section-09__question:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+  .section-09__item:not([data-open]) .section-09__question:focus-visible > span:nth-child(2) { transform: translateX(4px); }
+  .section-09__number { font-size: 12px; }
+  .section-09__toggle { text-align: center; font-size: 24px; font-weight: 400; line-height: 1; }
+  .section-09__toggle::before { content: '+'; }
+  .section-09__item[data-open] .section-09__toggle::before { content: '−'; }
+  .section-09__panel { overflow: hidden; }
+  .section-09__answer { margin: 0; padding: 0 clamp(20px, 6vw, 96px) 22px; padding-left: calc(clamp(20px, 6vw, 96px) + 24px + clamp(14px, 2vw, 32px)); max-width: 850px; font-size: 15px; line-height: 1.6; }
+  @media (hover: hover) and (pointer: fine) {
+    .section-09__item:hover::before { transform: scaleX(1); }
+    .section-09__item:hover:not([data-open]) .section-09__question > span:nth-child(2) { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-09__item::before, .section-09__question > span:nth-child(2) { transition: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>('#secao-09');
+  if (root) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const items = [...root.querySelectorAll<HTMLElement>('.section-09__item')];
+    const timelines = new Map<HTMLElement, gsap.core.Timeline>();
+    const controller = new AbortController();
+    // Breve permanência da tela conjunta antes de continuar até a assinatura.
+    const HOLD_SCREENS = { desktop: 0.35, mobile: 0.15 };
+    const ending = root.closest<HTMLElement>('.page-ending');
+    const pinMedia = gsap.matchMedia();
+    if (ending) {
+      pinMedia.add('(prefers-reduced-motion: no-preference)', () => {
+        ScrollTrigger.create({
+          trigger: ending,
+          pin: true,
+          // Se o FAQ crescer, permite ler até o rodapé antes da permanência.
+          start: () => ending.offsetHeight > window.innerHeight + 2 ? 'bottom bottom' : 'top top',
+          end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 800 ? HOLD_SCREENS.mobile : HOLD_SCREENS.desktop))}`,
+          pinSpacing: true,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          refreshPriority: -2,
+        });
+      });
+    }
+    // Cópia apenas visual: fundo e letras de alto contraste são revelados juntos.
+    // A camada tem aria-hidden e pointer-events:none; os controles reais ficam abaixo.
+    items.forEach((item, index) => {
+      const layer = item.querySelector<HTMLElement>('.section-09__color')!;
+      const button = item.querySelector<HTMLButtonElement>('button')!;
+      const visualQuestion = document.createElement('div');
+      visualQuestion.className = button.className;
+      // Preserva o escopo dos estilos Astro na cópia visual criada em JS.
+      [...button.attributes].filter(attribute => attribute.name.startsWith('data-astro-')).forEach(attribute => visualQuestion.setAttribute(attribute.name, attribute.value));
+      visualQuestion.innerHTML = button.innerHTML;
+      const visualPanel = item.querySelector<HTMLElement>('.section-09__panel')!.cloneNode(true) as HTMLElement;
+      visualPanel.removeAttribute('id');
+      visualPanel.removeAttribute('role');
+      visualPanel.removeAttribute('aria-labelledby');
+      visualPanel.hidden = false;
+      visualPanel.inert = true;
+      gsap.set(visualPanel, { height: 0, opacity: 0 });
+      layer.style.color = [0, 3, 4].includes(index) ? '#101010' : '#ffffff';
+      layer.append(visualQuestion, visualPanel);
+    });
+
+    // Kill the previous timeline before every state change (including rapid clicks).
+    const setOpen = (item: HTMLElement, open: boolean, event?: MouseEvent) => {
+      timelines.get(item)?.kill();
+      const button = item.querySelector<HTMLButtonElement>(':scope > button')!;
+      const panel = item.querySelector<HTMLElement>(':scope > .section-09__panel')!;
+      const layer = item.querySelector<HTMLElement>('.section-09__color')!;
+      const visualPanel = layer.querySelector<HTMLElement>('.section-09__panel')!;
+      const wasHidden = panel.hidden;
+      button.setAttribute('aria-expanded', String(open));
+      item.toggleAttribute('data-open', open);
+      panel.inert = !open;
+      panel.setAttribute('aria-hidden', String(!open));
+      if (open) {
+        const rect = item.getBoundingClientRect();
+        // Keyboard-generated clicks have detail=0 and reveal from the line center.
+        const x = event?.detail ? event.clientX - rect.left : rect.width / 2;
+        const y = event?.detail ? event.clientY - rect.top : button.offsetHeight / 2;
+        layer.style.setProperty('--origin-x', `${x}px`);
+        layer.style.setProperty('--origin-y', `${y}px`);
+        panel.hidden = false;
+        if (wasHidden) gsap.set(panel, { height: 0, opacity: 0 });
+      }
+      const duration = reduce.matches ? 0 : .35;
+      const timeline = gsap.timeline({ defaults: { duration, ease: 'power1.inOut' } });
+      timelines.set(item, timeline);
+      const radius = Math.hypot(item.clientWidth, panel.scrollHeight + button.offsetHeight) * 2;
+      timeline.to(layer, { clipPath: `circle(${open ? radius : 0}px at var(--origin-x, 50%) var(--origin-y, 32px))` }, 0);
+      timeline.to([panel, visualPanel], { height: open ? 'auto' : 0, opacity: open ? 1 : 0,
+        onComplete: () => {
+          if (!open) panel.hidden = true;
+          // Recalcula a fixação quando a resposta altera a altura do conjunto.
+          ScrollTrigger.refresh();
+        },
+      }, 0);
+    };
+
+    items.forEach(item => {
+      item.querySelector('button')!.addEventListener('click', event => {
+        const open = !item.hasAttribute('data-open');
+        if (open) items.forEach(other => { if (other !== item && other.hasAttribute('data-open')) setOpen(other, false); });
+        setOpen(item, open, event as MouseEvent);
+      }, { signal: controller.signal });
+    });
+    const cleanup = () => {
+      controller.abort();
+      timelines.forEach(timeline => timeline.kill());
+      timelines.clear();
+      pinMedia.revert();
+    };
+    document.addEventListener('astro:before-swap', cleanup, { once: true, signal: controller.signal });
+    root.addEventListener('astro:unmount', cleanup, { once: true, signal: controller.signal });
+    if (import.meta.hot) import.meta.hot.dispose(cleanup);
+  }
+</script>

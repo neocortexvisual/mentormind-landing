@@ -1,0 +1,41 @@
+---
+import ArticleView from '../ArticleView.astro';
+import { getPublishedArticle, getPreviousArticles, type PreviousArticle } from '../lib/blog';
+const origin = import.meta.env.BLOG_API_ORIGIN || (import.meta.env.DEV ? 'http://127.0.0.1:8765' : Astro.url.origin);
+let article: Awaited<ReturnType<typeof getPublishedArticle>> | undefined;
+let previousArticles: PreviousArticle[] = [];
+let message = 'Artigo não encontrado.';
+try {
+  article = await getPublishedArticle(Astro.params.slug || '', origin);
+  previousArticles = await getPreviousArticles(article.id, origin);
+} catch (error) {
+  if (!article) {
+    Astro.response.status = (error as { status?: number }).status === 404 ? 404 : 503;
+    if (Astro.response.status === 503) message = 'O blog está temporariamente indisponível.';
+  }
+}
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{article?.title || message} — MentorMind</title>
+    <meta name="description" content={article?.summary || message} />
+  </head>
+  <body>
+    <main class="view-host">
+      {article ? <ArticleView article={article} previousArticles={previousArticles} /> : (
+        <div class="error"><a href="/blog">← Voltar para o blog</a><h1>{message}</h1></div>
+      )}
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) { background: #f5f5f5; color: #101010; }
+  :global(body) { margin: 0; min-height: 100svh; font-family: Arial, Helvetica, sans-serif; }
+  .error { max-width: 880px; margin: 64px auto; padding: 24px; }
+  .error a { color: inherit; }
+</style>

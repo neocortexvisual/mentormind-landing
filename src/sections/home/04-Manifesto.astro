@@ -5,7 +5,7 @@
     <h2 id="section-04-title">O futuro da<br />educação<br />continua <span class="section-04__highlight">humano.</span></h2>
     <p class="section-04__description">A inteligência artificial apoia o planejamento.<br /> Seu olhar dá sentido à aula.</p>
     <p class="section-04__emphasis">Valorizamos quem ensina.</p>
-    <p class="section-04__callout">Confira a matéria completa no blog&nbsp;<span aria-hidden="true">↗</span></p>
+    <a class="section-04__callout" href="/blog">Confira a matéria completa no blog&nbsp;<span aria-hidden="true">↗</span></a>
   </div>
 
   <figure class="section-04__figure">
@@ -74,10 +74,17 @@
 
   .section-04__callout {
     display: inline-block;
+    color: inherit;
+    text-decoration: none;
     margin: 0;
     border-bottom: 2px solid currentColor;
     font-size: clamp(19px, 1.75vw, 26px);
     line-height: 1.18;
+  }
+
+  .section-04__callout:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
   }
 
   .section-04__figure {

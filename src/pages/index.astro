@@ -1,11 +1,15 @@
 ---
-import Hero from '../sections/home/Hero.astro';
-import DemoSection from '../sections/home/DemoSection.astro';
-import HowItWorks from '../sections/home/HowItWorks.astro';
-import EditorPreview from '../sections/home/EditorPreview.astro';
-import TeacherStories from '../sections/home/TeacherStories.astro';
-import Pricing from '../sections/home/Pricing.astro';
-import Faq from '../sections/home/Faq.astro';
+import Hero from '../sections/home/01-Hero.astro';
+import Demonstracao from '../sections/home/02-Demonstracao.astro';
+import ComoFunciona from '../sections/home/03-ComoFunciona.astro';
+import Manifesto from '../sections/home/04-Manifesto.astro';
+import EditorDemonstrativo from '../sections/home/05-EditorDemonstrativo.astro';
+import Depoimentos from '../sections/home/06-Depoimentos.astro';
+import Planos from '../sections/home/07-Planos.astro';
+import ChamadaFinal from '../sections/home/08-ChamadaFinal.astro';
+import FAQ from '../sections/home/09-FAQ.astro';
+import Rodape from '../components/site/10-Rodape.astro';
+import Assinatura from '../components/site/11-Assinatura.astro';
 import '../styles/global.css';
 ---
 
@@ -18,19 +22,43 @@ import '../styles/global.css';
   </head>
   <body>
     <main>
+      <!-- Seção 01: Hero -->
       <Hero />
-      <!-- Seção 02 -->
-      <DemoSection />
-      <!-- Seção 03 -->
-      <HowItWorks />
-      <!-- Seção 04 -->
-      <EditorPreview />
-      <!-- Seção 05 -->
-      <TeacherStories />
-      <!-- Seção 06 -->
-      <Pricing />
-      <!-- Seção 07 -->
-      <Faq />
+      <!-- Seção 02: Demonstração -->
+      <Demonstracao />
+      <!-- Seção 03: Como funciona -->
+      <ComoFunciona />
+      <!-- Seção 04: Manifesto -->
+      <Manifesto />
+      <!-- Seção 05: Editor demonstrativo -->
+      <EditorDemonstrativo />
+      <!-- Seção 06: Depoimentos -->
+      <Depoimentos />
+      <!-- Seção 07: Planos -->
+      <Planos />
+      <!-- Seção 08: Chamada final -->
+      <ChamadaFinal />
     </main>
+    <!-- Encerramento: seção 09 e rodapé dividem uma única tela. -->
+    <div class="page-ending">
+      <!-- Seção 09: FAQ -->
+      <FAQ />
+      <!-- Seção 10: rodapé -->
+      <Rodape />
+    </div>
+    <!-- Seção 11: assinatura em uma tela independente. -->
+    <Assinatura />
   </body>
 </html>
+
+<style>
+  .page-ending {
+    --faq-min-height: 0px;
+    --faq-title-padding: clamp(24px, 3vw, 48px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #101010;
+  }
+</style>

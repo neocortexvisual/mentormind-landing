@@ -9,10 +9,18 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "blog:api": ".venv/bin/python -m uvicorn src.blogglobal.api.main:app --host 127.0.0.1 --port 8765",
+    "blog:migrate": ".venv/bin/python -m src.blogglobal.api.manage migrate",
+    "blog:admin": ".venv/bin/python -m src.blogglobal.api.manage create-admin"
   },
   "dependencies": {
+    "@astrojs/vercel": "^12.0.0",
     "astro": "^7.4.1",
     "gsap": "^3.15.1"
+  },
+  "overrides": {
+    "@vercel/routing-utils": { "path-to-regexp": "^6.3.0" },
+    "tar": "^8.0.2"
   }
 }

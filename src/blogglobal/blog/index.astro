@@ -1,0 +1,49 @@
+---
+import ArticleView from '../ArticleView.astro';
+import { getLatestPublishedArticle, getPreviousArticles, type PreviousArticle } from '../lib/blog';
+
+const origin = import.meta.env.BLOG_API_ORIGIN || (import.meta.env.DEV ? 'http://127.0.0.1:8765' : Astro.url.origin);
+let article: Awaited<ReturnType<typeof getLatestPublishedArticle>>;
+let previousArticles: PreviousArticle[] = [];
+let unavailable = false;
+try {
+  article = await getLatestPublishedArticle(origin);
+  if (article) previousArticles = await getPreviousArticles(article.id, origin);
+} catch {
+  if (!article) { unavailable = true; Astro.response.status = 503; }
+}
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{article ? article.title + ' — MentorMind' : 'Blog — MentorMind'}</title>
+    <meta name="description" content={article?.summary || 'O blog da MentorMind: educação, tecnologia e o futuro de ensinar.'} />
+  </head>
+  <body>
+    <main class="view-host">
+      <!-- /blog sempre abre a última publicação no mesmo formato de /blog/[slug]. -->
+      {article ? <ArticleView article={article} previousArticles={previousArticles} /> : (
+        <div class="empty-blog">
+          <a href="/">← Voltar para MentorMind</a>
+          <p class="eyebrow">MentorMind</p>
+          <h1>Blog</h1>
+          <p>{unavailable ? 'O blog está temporariamente indisponível. Tente novamente em instantes.' : 'Novos artigos em breve.'}</p>
+        </div>
+      )}
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) { background: #f5f5f5; color: #101010; }
+  :global(body) { margin: 0; min-height: 100svh; font-family: Arial, Helvetica, sans-serif; }
+  .empty-blog { max-width: 880px; margin: 64px auto; padding: 24px; }
+  .empty-blog a { color: inherit; text-underline-offset: 4px; }
+  .empty-blog a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+  .eyebrow { margin-top: 64px; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+  .empty-blog h1 { margin: 16px 0 24px; font-family: Georgia, serif; font-size: clamp(48px, 8vw, 96px); }
+  .empty-blog p { line-height: 1.6; }
+</style>

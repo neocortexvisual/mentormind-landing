@@ -1,0 +1,438 @@
+---
+import ArticleView from '../ArticleView.astro';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Meu Blog — MentorMind</title>
+  </head>
+  <body>
+    <section class="login-panel" aria-labelledby="login-title">
+      <a href="/blog">← Ver blog público</a>
+      <h1 id="login-title">Meu Blog</h1>
+      <form class="login-form">
+        <label>Login<input type="text" name="email" autocomplete="username" required /></label>
+        <label>Senha<input type="password" name="password" autocomplete="current-password" required /></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="login-message" role="status">Entre para gerenciar os artigos.</p>
+    </section>
+    <main class="editor view-host" hidden>
+      <div class="toolbar">
+        <a href="/blog">← Ver blog público</a>
+        <p id="editor-status" role="status">Clique nos textos para editar e salve suas alterações.</p>
+      </div>
+
+      <div class="manager" aria-label="Gestão do artigo">
+        <label>Artigos<select class="article-picker"><option value="">Nova matéria</option></select></label>
+        <label>Endereço<input class="article-slug" placeholder="nome-da-materia" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="160" /></label>
+        <button type="button" data-action="new">Nova</button>
+        <button type="button" data-action="draft">Salvar rascunho</button>
+        <button type="button" data-action="publish">Publicar</button>
+        <button type="button" data-action="delete">Excluir</button>
+        <button type="button" data-action="logout">Sair</button>
+        <a class="public-link" hidden target="_blank" rel="noopener">Ver publicação ↗</a>
+      </div>
+
+      <ArticleView editable />
+    </main>
+  </body>
+</html>
+
+<style>
+
+  :global(html) { color: #101010; background: #f5f5f5; }
+  :global(body) { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+  :global(*) { box-sizing: border-box; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; font-size: 12px; line-height: 1.5; }
+  .toolbar a { color: inherit; text-underline-offset: 4px; }
+  .toolbar p { margin: 0; color: #555; }
+  .login-panel { max-width: 420px; margin: 10vh auto; padding: 24px; }
+  .login-panel a { color: inherit; }
+  .login-form, .login-form label { display: grid; gap: 10px; }
+  .login-form { gap: 20px; }
+  .login-form input { width: 100%; padding: 12px; border: 1px solid #bbb; border-radius: 6px; font: inherit; }
+  .login-form button, .manager button { border: 1px solid #ccc; border-radius: 6px; padding: 10px 14px; background: #101010; color: #fff; font: inherit; cursor: pointer; }
+  .login-message { line-height: 1.5; font-size: 14px; }
+  .manager { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #ddd; font-size: 12px; }
+  .manager label { display: grid; gap: 6px; max-width: 100%; }
+  .manager input, .manager select { max-width: 100%; min-width: 0; width: 210px; padding: 9px; border: 1px solid #ccc; border-radius: 6px; background: #fff; font: inherit; }
+  .manager a { color: inherit; }
+  button:disabled { opacity: .5; cursor: wait; }
+  /* Controles de blocos criados no navegador; estilos limitados à matéria. */
+  .editor :global(.story .editor-block) { min-width: 0; }
+  .editor :global(.story .block-tools) { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 10px; color: #666; font-size: 11px; line-height: 1.4; }
+  .editor :global(.story .block-tools select) { max-width: 100%; min-width: 0; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #101010; padding: 8px; font: 12px Arial, sans-serif; }
+  .editor :global(.story .editor-block > [contenteditable]) { margin: 0; min-height: 1.5em; }
+  .editor :global(.story .editor-block > [contenteditable]:empty)::before { content: attr(data-placeholder); color: #777; pointer-events: none; }
+  .editor :global(.story .block-text) { line-height: 1.8; overflow-wrap: anywhere; cursor: text; }
+  .editor :global(.story .block-text:focus) { outline: 2px dashed currentColor; outline-offset: 4px; }
+  .editor :global(.story .block-text[data-text-format='title']) { font-weight: 400; letter-spacing: -.035em; line-height: 1.12; }
+  .editor :global(.story .block-text[data-text-format='subtitle']) { font-weight: 500; letter-spacing: -.02em; line-height: 1.3; }
+  .editor :global(.story .block-text[data-text-format='lead']) { color: #555; line-height: 1.5; }
+  .editor :global(.story .block-text[data-text-format='quote']) { padding: 8px 0 8px 24px; border-left: 2px solid #101010; font-family: Georgia, 'Times New Roman', serif; line-height: 1.4; }
+  .editor :global(.story .block-text[data-text-format='label']) { color: #666; letter-spacing: .08em; text-transform: uppercase; }
+  .editor :global(.story .insert-row) { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 14px; }
+  .editor :global(.story .insert-row)::before, .editor :global(.story .insert-row)::after { content: ''; height: 1px; background: #eee; flex: 1; }
+  .editor :global(.story .insert-trigger) { flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #101010; font: 24px Arial, sans-serif; cursor: pointer; }
+  .editor :global(.story .insert-options) { flex: 0 0 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+  .editor :global(.story .insert-options button) { padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #101010; font: 12px Arial, sans-serif; cursor: pointer; }
+  .editor :global(.story [hidden]) { display: none !important; }
+  .editor :global(.story button:focus-visible), .editor :global(.story select:focus-visible) { outline: 2px solid #101010; outline-offset: 3px; }
+
+</style>
+
+<script>
+  import { blogRequest, getPreviousArticles, renderPreviousArticles, type BlogArticle, type BlogDocument } from '../lib/blog';
+  const editor = document.querySelector<HTMLElement>('.editor');
+  if (editor) {
+    const controller = new AbortController();
+    const status = editor.querySelector<HTMLElement>('#editor-status')!;
+    const urls = new Map<string, string>();
+    const requests = new Map<string, number>();
+    const files = new Map<string, File>();
+    let dirty = false;
+    const options = { signal: controller.signal };
+    const announce = (message: string) => { status.textContent = message; };
+    editor.addEventListener('input', event => {
+      if ((event.target as HTMLElement).isContentEditable || (event.target as HTMLElement).matches('.article-slug')) {
+        dirty = true;
+        announce('Alterações não salvas.');
+      }
+    }, options);
+
+    // Os mesmos presets responsivos usados no exemplo de leitura.
+    const presets = {
+      label: { label: 'Rótulo · 12 px', size: '12px', tag: 'p' },
+      body: { label: 'Parágrafo · 17–20 px', size: 'clamp(17px, 1.3vw, 20px)', tag: 'p' },
+      lead: { label: 'Introdução · 20–26 px', size: 'clamp(20px, 1.8vw, 26px)', tag: 'p' },
+      subtitle: { label: 'Subtítulo · 23–30 px', size: 'clamp(23px, 2vw, 30px)', tag: 'h3' },
+      quote: { label: 'Citação · 24–34 px', size: 'clamp(24px, 2.2vw, 34px)', tag: 'blockquote' },
+      title: { label: 'Título · 32–52 px', size: 'clamp(32px, 3.5vw, 52px)', tag: 'h2' },
+    };
+    type Preset = keyof typeof presets;
+    const story = editor.querySelector<HTMLElement>('.story-content')!;
+    let blockId = 0;
+    const closeInsertMenus = () => {
+      story.querySelectorAll<HTMLButtonElement>('.insert-trigger').forEach(button => button.setAttribute('aria-expanded', 'false'));
+      story.querySelectorAll<HTMLElement>('.insert-options').forEach(menu => { menu.hidden = true; });
+    };
+    const insertRow = () => {
+      const row = document.createElement('div');
+      row.className = 'insert-row';
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'insert-trigger';
+      trigger.textContent = '+';
+      trigger.setAttribute('aria-label', 'Adicionar bloco de texto');
+      trigger.setAttribute('aria-expanded', 'false');
+      const menu = document.createElement('div');
+      menu.className = 'insert-options';
+      menu.id = `insert-options-${++blockId}`;
+      menu.hidden = true;
+      menu.setAttribute('role', 'group');
+      menu.setAttribute('aria-label', 'Escolha o formato e tamanho do novo texto');
+      trigger.setAttribute('aria-controls', menu.id);
+      (Object.entries(presets) as [Preset, typeof presets[Preset]][]).forEach(([key, preset]) => {
+        if (key === 'label') return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.addPreset = key;
+        button.textContent = preset.label;
+        menu.append(button);
+      });
+      row.append(trigger, menu);
+      return row;
+    };
+    const wrapBlock = (text: HTMLElement, preset: Preset) => {
+      const block = document.createElement('div');
+      block.className = 'editor-block';
+      const tools = document.createElement('label');
+      tools.className = 'block-tools';
+      tools.append('Tamanho da fonte');
+      const select = document.createElement('select');
+      select.className = 'block-size';
+      select.setAttribute('aria-label', `Tamanho da fonte do bloco ${++blockId}`);
+      Object.entries(presets).forEach(([key, value]) => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = value.label;
+        select.append(option);
+      });
+      select.value = preset;
+      text.classList.add('block-text');
+      text.dataset.textFormat = preset;
+      text.style.fontSize = presets[preset].size;
+      text.dataset.placeholder = 'Escreva aqui…';
+      tools.append(select);
+      block.append(tools, text);
+      return block;
+    };
+    [...story.querySelectorAll<HTMLElement>(':scope > [contenteditable]')].forEach(text => {
+      const preset: Preset = text.classList.contains('story-label') ? 'label' : text.tagName === 'H2' ? 'title' : text.tagName === 'H3' ? 'subtitle' : text.tagName === 'BLOCKQUOTE' ? 'quote' : text.classList.contains('story-lead') ? 'lead' : 'body';
+      const anchor = document.createComment('bloco editável');
+      text.before(anchor);
+      const size = (text.dataset.size as Preset) || preset;
+      const block = wrapBlock(text, preset);
+      block.querySelector('select')!.value = size;
+      text.style.fontSize = presets[size].size;
+      anchor.replaceWith(block, insertRow());
+    });
+    story.addEventListener('click', event => {
+      const target = (event.target as Element).closest<HTMLButtonElement>('button');
+      if (!target) return;
+      if (target.matches('.insert-trigger')) {
+        const open = target.getAttribute('aria-expanded') !== 'true';
+        closeInsertMenus();
+        if (open) {
+          target.setAttribute('aria-expanded', 'true');
+          const menu = document.getElementById(target.getAttribute('aria-controls')!)!;
+          menu.hidden = false;
+          menu.querySelector<HTMLButtonElement>('button')?.focus();
+        }
+      } else if (target.dataset.addPreset) {
+        const preset = target.dataset.addPreset as Preset;
+        const row = target.closest('.insert-row')!;
+        const text = document.createElement(presets[preset].tag);
+        text.setAttribute('contenteditable', 'plaintext-only');
+        text.setAttribute('role', 'textbox');
+        text.setAttribute('aria-multiline', 'true');
+        text.setAttribute('aria-label', 'Novo bloco de texto editável');
+        text.spellcheck = true;
+        const block = wrapBlock(text, preset);
+        row.after(block, insertRow());
+        closeInsertMenus();
+        text.focus();
+        dirty = true;
+        announce('Bloco inserido. Salve suas alterações.');
+      }
+    }, options);
+    story.addEventListener('change', event => {
+      const select = event.target as HTMLSelectElement;
+      if (!select.matches('.block-size')) return;
+      const text = select.closest('.editor-block')!.querySelector<HTMLElement>('[contenteditable]')!;
+      text.style.fontSize = presets[select.value as Preset].size;
+      dirty = true;
+      announce('Tamanho da fonte atualizado. Salve suas alterações.');
+    }, options);
+    document.addEventListener('click', event => {
+      if (!(event.target as Element).closest('.insert-row')) closeInsertMenus();
+    }, options);
+    story.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const row = (event.target as Element).closest('.insert-row');
+      closeInsertMenus();
+      row?.querySelector<HTMLButtonElement>('.insert-trigger')?.focus();
+    }, options);
+
+    editor.querySelectorAll<HTMLInputElement>('[data-upload]').forEach(input => {
+      input.addEventListener('change', async () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        const key = input.dataset.upload!;
+        const request = (requests.get(key) ?? 0) + 1;
+        requests.set(key, request);
+        const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'];
+        if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
+          announce('Selecione uma imagem JPG, PNG, WebP, AVIF ou GIF de até 5 MB.');
+          input.value = '';
+          return;
+        }
+        const url = URL.createObjectURL(file);
+        const test = new Image();
+        test.src = url;
+        try {
+          await test.decode();
+          if (controller.signal.aborted || requests.get(key) !== request) { URL.revokeObjectURL(url); return; }
+          const slot = editor.querySelector<HTMLElement>(`[data-image-slot="${key}"]`)!;
+          const image = slot.querySelector<HTMLImageElement>('.uploaded-image')!;
+          const previous = urls.get(key);
+          image.src = url;
+          image.alt = key === 'main' ? 'Imagem principal selecionada pelo gestor' : 'Imagem do cartão selecionada pelo gestor';
+          image.hidden = false;
+          slot.setAttribute('data-loaded', '');
+          slot.querySelector<HTMLButtonElement>('.remove-image')?.removeAttribute('hidden');
+          urls.set(key, url);
+          files.set(key, file);
+          dirty = true;
+          if (previous) URL.revokeObjectURL(previous);
+          announce('Imagem selecionada. Ela será enviada ao salvar o artigo.');
+        } catch {
+          URL.revokeObjectURL(url);
+          if (!controller.signal.aborted && requests.get(key) === request) announce('Não foi possível abrir esta imagem. Selecione outro arquivo.');
+        }
+        input.value = '';
+      }, options);
+    });
+    editor.querySelector('.remove-image')!.addEventListener('click', () => {
+      requests.set('main', (requests.get('main') ?? 0) + 1);
+      const slot = editor.querySelector('[data-image-slot="main"]')!;
+      const image = slot.querySelector<HTMLImageElement>('img')!;
+      image.hidden = true;
+      image.removeAttribute('src');
+      slot.removeAttribute('data-loaded');
+      slot.querySelector('.remove-image')!.setAttribute('hidden', '');
+      const url = urls.get('main');
+      if (url) URL.revokeObjectURL(url);
+      urls.delete('main');
+      files.delete('main');
+      delete (slot as HTMLElement).dataset.imageUrl;
+      dirty = true;
+      announce('Imagem principal removida. Salve suas alterações.');
+    }, options);
+    // A interface só carrega os artigos privados após a API confirmar a sessão.
+    const loginPanel = document.querySelector<HTMLElement>('.login-panel')!;
+    const loginForm = document.querySelector<HTMLFormElement>('.login-form')!;
+    const loginMessage = document.querySelector<HTMLElement>('.login-message')!;
+    const picker = editor.querySelector<HTMLSelectElement>('.article-picker')!;
+    const slugInput = editor.querySelector<HTMLInputElement>('.article-slug')!;
+    const publicLink = editor.querySelector<HTMLAnchorElement>('.public-link')!;
+    let current: { id: string; version: number } | null = null;
+    let busy = false;
+
+    const readText = (selector: string) => editor.querySelector<HTMLElement>(selector)!.innerText.trim();
+    const imageUrl = (key: string) => editor.querySelector<HTMLElement>(`[data-image-slot="${key}"]`)!.dataset.imageUrl || '';
+    const serialize = (): BlogDocument => ({
+      eyebrow: readText('.eyebrow'), caption: readText('.image-caption'),
+      navigation: [...editor.querySelectorAll<HTMLElement>('.nav-label')].map(el => el.innerText.trim()),
+      tags: [...editor.querySelectorAll<HTMLElement>('.tags span')].map(el => el.innerText.trim()),
+      image: imageUrl('main'),
+      cards: [],
+      blocks: [...story.querySelectorAll<HTMLElement>('.editor-block')].map(block => {
+        const text = block.querySelector<HTMLElement>('[contenteditable]')!;
+        return { text: text.innerText.trim(), format: text.dataset.textFormat as Preset, size: block.querySelector<HTMLSelectElement>('select')!.value as Preset };
+      }),
+    });
+    const initial = { title: readText('h1'), summary: readText('.description'), document: serialize() };
+    const setImage = (key: string, value: string) => {
+      const slot = editor.querySelector<HTMLElement>(`[data-image-slot="${key}"]`)!;
+      const image = slot.querySelector<HTMLImageElement>('img')!;
+      slot.dataset.imageUrl = value;
+      image.hidden = !value;
+      slot.toggleAttribute('data-loaded', !!value);
+      slot.querySelector('.remove-image')?.toggleAttribute('hidden', !value);
+      if (value) { image.src = value; image.alt = 'Imagem do artigo'; }
+      else image.removeAttribute('src');
+    };
+    const applyArticle = (article: Pick<BlogArticle, 'title' | 'summary' | 'document'>) => {
+      requests.forEach((n, key) => requests.set(key, n + 1));
+      urls.forEach(url => URL.revokeObjectURL(url)); urls.clear(); files.clear();
+      const doc = article.document;
+      editor.querySelector('h1')!.textContent = article.title;
+      editor.querySelector('.description')!.textContent = article.summary;
+      editor.querySelector('.eyebrow')!.textContent = doc.eyebrow;
+      editor.querySelector('.image-caption')!.textContent = doc.caption;
+      editor.querySelectorAll('.nav-label').forEach((el, i) => { el.textContent = doc.navigation[i] || ''; });
+      editor.querySelectorAll('.tags span').forEach((el, i) => { el.textContent = doc.tags[i] || ''; });
+      setImage('main', doc.image);
+      story.querySelectorAll('.editor-block,.insert-row').forEach(el => el.remove());
+      const end = story.querySelector('.back-to-cover')!;
+      doc.blocks.forEach(block => {
+        const text = document.createElement(presets[block.format].tag);
+        text.setAttribute('contenteditable', 'plaintext-only'); text.setAttribute('aria-label', 'Texto da matéria');
+        text.textContent = block.text;
+        const wrapper = wrapBlock(text, block.format);
+        wrapper.querySelector('select')!.value = block.size;
+        text.style.fontSize = presets[block.size].size;
+        end.before(wrapper, insertRow());
+      });
+      editor.querySelector('#materia')!.removeAttribute('aria-labelledby');
+      editor.querySelector('#materia')!.setAttribute('aria-label', article.title);
+      dirty = false;
+    };
+    const listArticles = async () => {
+      const rows = await blogRequest<Pick<BlogArticle, 'id' | 'title' | 'status'>[]>('/api/artigos');
+      picker.replaceChildren(new Option('Nova matéria', ''));
+      rows.forEach(row => picker.add(new Option(`${row.status === 'draft' ? 'Rascunho' : 'Publicado'} — ${row.title}`, row.id)));
+      picker.value = current?.id || '';
+      await refreshPrevious();
+    };
+    const refreshPrevious = async () => {
+      const articles = await getPreviousArticles(current?.id || '');
+      renderPreviousArticles(editor.querySelector<HTMLElement>('[data-article-view]')!, articles);
+    };
+    const showLogin = (message: string) => {
+      editor.hidden = true; loginPanel.hidden = false; loginMessage.textContent = message;
+    };
+    const showEditor = async () => {
+      await listArticles(); editor.hidden = false; loginPanel.hidden = true;
+      announce('Sessão iniciada. Escolha uma matéria ou crie uma nova.');
+    };
+    const errorMessage = (error: unknown) => {
+      if ((error as { status?: number }).status === 401) showLogin('Sua sessão expirou. Entre novamente.');
+      else announce(error instanceof Error ? error.message : 'Não foi possível concluir.');
+    };
+    const guarded = async (work: () => Promise<void>) => {
+      if (busy) return;
+      busy = true; editor.inert = true;
+      try { await work(); } catch (error) { errorMessage(error); }
+      finally { busy = false; editor.inert = false; }
+    };
+    const newArticle = () => {
+      current = null; picker.value = ''; slugInput.value = ''; publicLink.hidden = true;
+      applyArticle(initial); announce('Nova matéria. Edite o exemplo e escolha um endereço antes de salvar.');
+      void refreshPrevious().catch(errorMessage);
+    };
+    picker.addEventListener('change', () => {
+      if (dirty && !confirm('Descartar as alterações não salvas?')) { picker.value = current?.id || ''; return; }
+      void guarded(async () => {
+        if (!picker.value) { newArticle(); return; }
+        const article = await blogRequest<BlogArticle>('/api/artigos/' + picker.value);
+        current = { id: article.id, version: article.version }; slugInput.value = article.slug;
+        applyArticle(article); publicLink.hidden = article.status !== 'published'; publicLink.href = '/blog/' + article.slug;
+        await refreshPrevious();
+        announce(article.status === 'draft' ? 'Rascunho carregado.' : 'Artigo publicado carregado.');
+      });
+    }, options);
+    editor.querySelector('.manager')!.addEventListener('click', event => {
+      const action = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-action]')?.dataset.action;
+      if (!action) return;
+      if (action === 'new') { if (!dirty || confirm('Descartar as alterações não salvas?')) newArticle(); return; }
+      void guarded(async () => {
+        if (action === 'logout') {
+          if (dirty && !confirm('Sair sem salvar as alterações?')) return;
+          await blogRequest('/api/sessao', { method: 'DELETE' }); newArticle(); showLogin('Sessão encerrada.'); return;
+        }
+        if (action === 'delete') {
+          if (!current || !confirm('Excluir permanentemente esta matéria?')) return;
+          await blogRequest(`/api/artigos/${current.id}?version=${current.version}`, { method: 'DELETE' });
+          newArticle(); await listArticles(); announce('Matéria excluída.'); return;
+        }
+        if (!slugInput.value || !slugInput.checkValidity()) { slugInput.reportValidity(); throw new Error('Informe o endereço usando letras minúsculas, números e hífens.'); }
+        announce('Salvando imagens e artigo…');
+        for (const [key, file] of files) {
+          const form = new FormData(); form.append('file', file);
+          const uploaded = await blogRequest<{ url: string }>('/api/imagens', { method: 'POST', body: form });
+          editor.querySelector<HTMLElement>(`[data-image-slot="${key}"]`)!.dataset.imageUrl = uploaded.url;
+          files.delete(key);
+        }
+        const payload = { slug: slugInput.value, title: readText('h1'), summary: readText('.description'), document: serialize(), status: action === 'publish' ? 'published' : 'draft', version: current?.version || 1 };
+        const saved = await blogRequest<BlogArticle>(current ? '/api/artigos/' + current.id : '/api/artigos', { method: current ? 'PUT' : 'POST', body: JSON.stringify(payload) });
+        current = { id: saved.id, version: saved.version }; dirty = false;
+        publicLink.hidden = saved.status !== 'published'; publicLink.href = '/blog/' + saved.slug;
+        await listArticles(); announce(saved.status === 'published' ? 'Matéria publicada no blog.' : 'Rascunho salvo no banco.');
+      });
+    }, options);
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = loginForm.querySelector('button')!; button.disabled = true;
+      loginMessage.textContent = 'Entrando…';
+      try {
+        const form = new FormData(loginForm);
+        await blogRequest('/api/sessao', { method: 'POST', body: JSON.stringify({ email: form.get('email'), password: form.get('password') }) });
+        loginForm.reset(); await showEditor();
+      } catch (error) { loginMessage.textContent = error instanceof Error ? error.message : 'API indisponível.'; }
+      finally { button.disabled = false; }
+    }, options);
+    void blogRequest('/api/sessao').then(showEditor).catch(error => showLogin((error as { status?: number }).status === 401 ? 'Entre para gerenciar os artigos.' : 'API indisponível. Verifique se o servidor Python está iniciado.'));
+    window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } }, options);
+    const cleanup = () => { controller.abort(); urls.forEach(url => URL.revokeObjectURL(url)); urls.clear(); };
+    document.addEventListener('astro:before-swap', cleanup, { once: true, ...options });
+    window.addEventListener('pagehide', cleanup, { once: true, ...options });
+    if (import.meta.hot) import.meta.hot.dispose(cleanup);
+  }
+</script>

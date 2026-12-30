@@ -1,0 +1,91 @@
+<!-- Seção 08: encerramento acolhedor com confetes leves e botão principal. -->
+<section id="secao-08" class="section-08" aria-labelledby="section-08-title">
+  <div class="section-08__confetti" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="section-08__content">
+    <h2 id="section-08-title">Que bom que você chegou até aqui!</h2>
+    <a class="section-08__button" href="#criar-plano">Criar meu primeiro plano <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .section-08 { position: relative; isolation: isolate; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; box-sizing: border-box; overflow: hidden; padding: 48px 24px; background: #6913bf; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+  .section-08__content { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(28px, 4vw, 48px); max-width: 900px; text-align: center; }
+  .section-08 h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(42px, 6vw, 88px); letter-spacing: -0.045em; line-height: .98; text-wrap: balance; }
+  .section-08__button { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; background: #e3ee88; color: #171717; font-size: clamp(16px, 1.4vw, 21px); font-weight: 700; text-decoration: none; }
+  .section-08__button span { font-size: 1.2em; line-height: 0; }
+  .section-08__confetti { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .section-08__confetti i { position: absolute; display: block; width: clamp(9px, 1.1vw, 16px); height: clamp(18px, 2vw, 32px); border-radius: 2px; opacity: .95; transform: rotate(var(--rotate)); will-change: transform; }
+  .section-08__confetti i:nth-child(1) { top: 8%; left: 8%; --rotate: 18deg; background: #1267ff; }
+  .section-08__confetti i:nth-child(2) { top: 17%; left: 20%; --rotate: -32deg; background: #e3ee88; }
+  .section-08__confetti i:nth-child(3) { top: 6%; right: 24%; --rotate: 48deg; background: #cb5230; }
+  .section-08__confetti i:nth-child(4) { top: 14%; right: 8%; --rotate: -18deg; background: #c88be8; }
+  .section-08__confetti i:nth-child(5) { top: 38%; left: 4%; --rotate: -42deg; background: #e3ee88; }
+  .section-08__confetti i:nth-child(6) { top: 48%; left: 15%; --rotate: 62deg; background: #cb5230; }
+  .section-08__confetti i:nth-child(7) { top: 32%; right: 5%; --rotate: 26deg; background: #1267ff; }
+  .section-08__confetti i:nth-child(8) { top: 56%; right: 15%; --rotate: -58deg; background: #e3ee88; }
+  .section-08__confetti i:nth-child(9) { bottom: 10%; left: 8%; --rotate: 38deg; background: #c88be8; }
+  .section-08__confetti i:nth-child(10) { bottom: 18%; left: 22%; --rotate: -24deg; background: #1267ff; }
+  .section-08__confetti i:nth-child(11) { bottom: 7%; left: 38%; --rotate: 66deg; background: #cb5230; }
+  .section-08__confetti i:nth-child(12) { bottom: 12%; right: 28%; --rotate: -38deg; background: #e3ee88; }
+  .section-08__confetti i:nth-child(13) { bottom: 8%; right: 9%; --rotate: 22deg; background: #1267ff; }
+  .section-08__confetti i:nth-child(14) { top: 68%; right: 4%; --rotate: -72deg; background: #c88be8; }
+  .section-08__confetti i:nth-child(15) { top: 25%; left: 5%; --rotate: 72deg; background: #cb5230; }
+  .section-08__confetti i:nth-child(16) { top: 22%; right: 34%; --rotate: -12deg; background: #e3ee88; }
+  .section-08__confetti i:nth-child(17) { bottom: 25%; left: 4%; --rotate: -16deg; background: #1267ff; }
+  .section-08__confetti i:nth-child(18) { bottom: 31%; right: 6%; --rotate: 52deg; background: #cb5230; }
+  @media (max-width: 600px) { .section-08 { padding: 32px 20px; } .section-08 h2 { font-size: clamp(38px, 11vw, 58px); } .section-08__confetti i:nth-child(n + 11) { display: none; } .section-08__confetti i { width: 9px; height: 19px; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const section = document.querySelector('.section-08');
+  if (section) {
+    // Pausa breve na seção de celebração, mantendo a rolagem nativa.
+    const HOLD_SCREENS = { desktop: 0.35, mobile: 0.15 };
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      ScrollTrigger.create({
+        trigger: section,
+        pin: true,
+        start: () => section.getBoundingClientRect().height > window.innerHeight + 2 ? 'bottom bottom' : 'top top',
+        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 800 ? HOLD_SCREENS.mobile : HOLD_SCREENS.desktop))}`,
+        pinSpacing: true,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        refreshPriority: -1.5,
+      });
+    });
+    const controller = new AbortController();
+    const cleanup = () => { media.revert(); controller.abort(); };
+    document.addEventListener('astro:before-swap', cleanup, { once: true, signal: controller.signal });
+    section.addEventListener('astro:unmount', cleanup, { once: true, signal: controller.signal });
+    if (import.meta.hot) import.meta.hot.dispose(cleanup);
+  }
+  const confetti = section ? [...section.querySelectorAll('.section-08__confetti i')] : [];
+  if (section && confetti.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Deslocamentos mais perceptíveis no desktop, menores no celular.
+    const mobile = window.matchMedia('(max-width: 600px)').matches;
+    const animations = confetti.map((piece, index) => gsap.to(piece, {
+      x: (index % 2 ? 1 : -1) * (mobile ? 10 : 26),
+      y: (index % 3 ? -1 : 1) * (mobile ? 16 : 38),
+      rotation: index % 2 ? '+=10' : '-=10',
+      duration: 3.8 + (index % 5) * .55,
+      delay: (index % 6) * .15,
+      ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true,
+    }));
+    const observer = new IntersectionObserver(([entry]) => {
+      animations.forEach((animation) => {
+        if (entry.isIntersecting) animation.play();
+        else animation.pause();
+      });
+    }, { threshold: .08 });
+    observer.observe(section);
+    section.addEventListener('astro:unmount', () => { observer.disconnect(); animations.forEach((animation) => animation.kill()); }, { once: true });
+  }
+</script>
